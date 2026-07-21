@@ -1,119 +1,142 @@
-Face Recognition using CNN (LFW Dataset)
+# Face Recognition using Convolutional Neural Networks (CNN)
 
-A Convolutional Neural Network (CNN) based face recognition project using the Labeled Faces in the Wild (LFW) dataset. This project classifies facial images of public figures using TensorFlow/Keras and achieves high classification accuracy through data augmentation, batch normalization, and dropout.
+## Objective
+The objective of this project is to develop a Convolutional Neural Network (CNN) model to recognize faces from the Labeled Faces in the Wild (LFW) dataset. The model aims to achieve high classification accuracy while effectively identifying different individuals from grayscale facial images.
 
-📌 Project Overview
+---
 
-This project implements a deep learning model for multi-class face recognition using the LFW (Labeled Faces in the Wild) dataset.
+## Dataset
 
-The workflow includes:
+**Labeled Faces in the Wild (LFW)**
 
-Loading and preprocessing the LFW dataset
-Splitting data into training, validation, and testing sets
-Building a CNN architecture
-Applying data augmentation
-Training with callbacks (Early Stopping & ReduceLROnPlateau)
-Evaluating model performance
-Visualizing predictions and learning curves
-📂 Dataset
+The dataset contains:
+- **1,288 grayscale face images**
+- **7 public figures**
+- Image size: **50 × 37 pixels**
+- Images resized using a factor of **0.4**
+- Images per person range from **70 to 530**
 
-Dataset: Labeled Faces in the Wild (LFW)
+### Classes
+- Ariel Sharon
+- Colin Powell
+- Donald Rumsfeld
+- George W. Bush
+- Gerhard Schroeder
+- Hugo Chavez
+- Tony Blair
 
-Images: 1,288
-Image Size: 50 × 37 (Grayscale)
-Classes: 7 public figures
-Dataset Source: sklearn.datasets.fetch_lfw_people()
+---
 
-People included depend on:
+## Technologies and Libraries Used
 
-fetch_lfw_people(min_faces_per_person=70)
-🛠 Technologies Used
-Python
-TensorFlow / Keras
-NumPy
-Matplotlib
-Scikit-learn
-SciPy
-🧠 CNN Architecture
+- Python
+- TensorFlow / Keras
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Seaborn
 
-The CNN consists of:
+---
 
-Convolution Layers
-Batch Normalization
-Max Pooling
-Dropout Layers
-Fully Connected (Dense) Layers
-Softmax Output Layer
+## Methodology
 
-The model is trained using:
+1. Installed and imported the required libraries.
+2. Loaded the LFW dataset using `fetch_lfw_people()`.
+3. Performed Exploratory Data Analysis (EDA) and visualized sample images.
+4. Preprocessed the images and reshaped them for CNN input.
+5. Split the dataset into training and testing sets (80:20).
+6. Applied data augmentation using `ImageDataGenerator`.
+7. Built a CNN consisting of:
+   - Three Convolutional layers
+   - Batch Normalization
+   - Max Pooling
+   - Dropout layers
+   - Dense layer
+   - Softmax output layer
+8. Trained the model using the Adam optimizer and Sparse Categorical Crossentropy loss.
+9. Used Early Stopping and ReduceLROnPlateau callbacks to improve performance.
+10. Evaluated the model using test accuracy, classification report, and confusion matrix.
+11. Visualized training/validation accuracy, loss curves, and prediction results.
 
-Adam Optimizer
-Sparse Categorical Crossentropy Loss
-Accuracy Metric
-📈 Data Augmentation
+---
 
-To improve generalization, the following augmentations are applied:
+## Model Architecture
 
-Random Rotation
-Width Shift
-Height Shift
-Horizontal Flip
-Zoom
-🚀 Training Features
-EarlyStopping
-ReduceLROnPlateau
-Validation Split
-Learning Curve Visualization
-📊 Evaluation
+- Conv2D (32 Filters, ReLU)
+- Batch Normalization
+- MaxPooling2D
+- Dropout (0.25)
 
-The notebook provides:
+- Conv2D (64 Filters, ReLU)
+- Batch Normalization
+- MaxPooling2D
+- Dropout (0.25)
 
-Test Accuracy
-Test Loss
-Training Accuracy Graph
-Validation Accuracy Graph
-Training Loss Graph
-Validation Loss Graph
-Sample Predictions
-📁 Project Structure
-LFW-Face-Recognition/
-│
-├── LFW.ipynb               # Main notebook
-├── README.md               # Project documentation
-└── requirements.txt        # Required libraries (optional)
-⚙ Installation
+- Conv2D (128 Filters, ReLU)
+- Batch Normalization
+- MaxPooling2D
+- Dropout (0.25)
 
-Clone the repository:
+- Flatten
+- Dense (128 Units, ReLU)
+- Dropout (0.5)
+- Dense (7 Units, Softmax)
 
-git clone https://github.com/your-username/LFW-Face-Recognition.git
-cd LFW-Face-Recognition
+---
 
-Install dependencies:
+## Training Configuration
 
-pip install tensorflow matplotlib numpy scipy scikit-learn
-▶️ Run the Project
+- Optimizer: Adam
+- Loss Function: Sparse Categorical Crossentropy
+- Batch Size: 32
+- Epochs: 80
+- Data Augmentation: Rotation, Zoom, Horizontal Flip, Width & Height Shift
+- Callbacks:
+  - Early Stopping
+  - Reduce Learning Rate on Plateau
 
-Launch Jupyter Notebook:
+---
 
-jupyter notebook
+## Results
 
-Open:
+- **Training Accuracy:** 86.70%
+- **Validation Accuracy:** 96.51%
+- **Final Test Accuracy:** **97.67%**
+- **Test Loss:** **0.1064**
 
-LFW.ipynb
+The CNN successfully exceeded the target accuracy of **90%**, achieving **97.67%** on the LFW test dataset. The confusion matrix and classification report showed excellent precision, recall, and F1-score across all seven classes.
 
-Run all cells sequentially.
+---
 
-📌 Results
+## Visualizations
 
-The model successfully learns facial features from grayscale images and performs multi-class face recognition on the LFW dataset. Training and validation curves help monitor performance and detect overfitting.
+The project includes:
+- Sample face images
+- Training vs Validation Accuracy
+- Training vs Validation Loss
+- Face prediction results
+- Confusion Matrix
+- Classification Report
 
-🔮 Future Improvements
-Transfer Learning (ResNet50, VGG16, EfficientNet)
-Hyperparameter Tuning
-Face Detection before Recognition
-Real-time Face Recognition using Webcam
-Larger Face Datasets for Improved Accuracy
-👨‍💻 Author
+---
 
-Rakendu K M
-Reg No: 23BHI10019
+## Conclusion
+
+This project demonstrates the effectiveness of Convolutional Neural Networks (CNNs) for face recognition tasks. By combining data augmentation, batch normalization, dropout regularization, and learning rate scheduling, the model achieved outstanding performance with **97.67% test accuracy**. The approach is robust and can be extended to larger face recognition datasets and real-world applications.
+
+---
+
+## Future Enhancements
+
+- Train on larger face datasets
+- Apply Transfer Learning (VGG16, ResNet50, EfficientNet)
+- Face Detection + Face Recognition pipeline
+- Real-time face recognition using OpenCV
+- Deploy the model as a web application using Streamlit or Flask
+
+---
+
+## Author
+
+**Rakendu K M**  
+**Registration Number:** 23BHI10019
